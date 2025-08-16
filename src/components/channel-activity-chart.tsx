@@ -15,12 +15,11 @@ import {
 } from "@/components/ui/chart";
 
 const chartData = [
-  { channel: "#general", messages: 1860 },
-  { channel: "#gaming", messages: 3050 },
-  { channel: "#memes", messages: 2370 },
-  { channel: "#music", messages: 730 },
-  { channel: "#support", messages: 2090 },
-  { channel: "#dev-talk", messages: 2140 },
+  { channel: "#general", messages: 450 },
+  { channel: "#gaming", messages: 920 },
+  { channel: "#music", messages: 680 },
+  { channel: "#memes", messages: 240 },
+  { channel: "#random", messages: 120 },
 ];
 
 const chartConfig = {
@@ -35,12 +34,11 @@ export function ChannelActivityChart() {
     <Card>
       <CardHeader>
         <CardTitle>Channel Activity</CardTitle>
-        <CardDescription>Most active channels by message count</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="aspect-auto h-[250px] w-full">
-          <BarChart accessibilityLayer data={chartData} layout="vertical" margin={{ left: 10, right:10 }}>
-            <CartesianGrid horizontal={false} />
+          <BarChart accessibilityLayer data={chartData} layout="vertical" margin={{ left: 0, right: 10 }}>
+            <CartesianGrid horizontal={false} vertical={false} />
             <YAxis
               dataKey="channel"
               type="category"

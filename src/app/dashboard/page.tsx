@@ -4,29 +4,37 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
-  CardDescription,
 } from "@/components/ui/card";
-import { Users, Signal, MessageSquare, UserPlus } from "lucide-react";
+import { Users, Signal, MessageSquare, Bell } from "lucide-react";
 import { ServerGrowthChart } from "@/components/server-growth-chart";
 import { ChannelActivityChart } from "@/components/channel-activity-chart";
+import { Button } from "@/components/ui/button";
 
 export default function DashboardPage() {
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
-        <h2 className="text-3xl font-bold tracking-tight">Server Overview</h2>
+        <div>
+          <h2 className="text-3xl font-bold tracking-tight">Server Overview</h2>
+          <p className="text-muted-foreground">Key metrics for your Discord server.</p>
+        </div>
+        <div className="flex items-center space-x-2">
+          <Button variant="outline" size="sm" className="bg-card">
+            <Users className="mr-2 h-4 w-4" /> 7 Members
+          </Button>
+          <Button variant="outline" size="sm" className="bg-card">
+            <Bell className="mr-2 h-4 w-4" /> 2
+          </Button>
+        </div>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Members</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">45,231</div>
-            <p className="text-xs text-muted-foreground">
-              +20.1% from last month
-            </p>
+            <div className="text-2xl font-bold">7</div>
           </CardContent>
         </Card>
         <Card>
@@ -35,10 +43,7 @@ export default function DashboardPage() {
             <Signal className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">1,257</div>
-            <p className="text-xs text-muted-foreground">
-              +180.1% from last hour
-            </p>
+            <div className="text-2xl font-bold">2</div>
           </CardContent>
         </Card>
         <Card>
@@ -47,20 +52,7 @@ export default function DashboardPage() {
             <MessageSquare className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">1,231,854</div>
-            <p className="text-xs text-muted-foreground">+19% from last month</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">New Members (30d)</CardTitle>
-            <UserPlus className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+573</div>
-            <p className="text-xs text-muted-foreground">
-              +201 since last month
-            </p>
+            <div className="text-2xl font-bold">+10,876</div>
           </CardContent>
         </Card>
       </div>

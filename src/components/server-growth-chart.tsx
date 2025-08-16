@@ -18,12 +18,12 @@ import {
 } from "@/components/ui/chart";
 
 const chartData = [
-  { month: "January", members: 186 },
-  { month: "February", members: 305 },
-  { month: "March", members: 237 },
-  { month: "April", members: 373 },
-  { month: "May", members: 294 },
-  { month: "June", members: 409 },
+  { month: "Jan", members: 186 },
+  { month: "Feb", members: 205 },
+  { month: "Mar", members: 197 },
+  { month: "Apr", members: 223 },
+  { month: "May", members: 194 },
+  { month: "Jun", members: 249 },
 ];
 
 const chartConfig = {
@@ -38,7 +38,6 @@ export function ServerGrowthChart() {
     <Card>
       <CardHeader>
         <CardTitle>Server Growth</CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="aspect-auto h-[250px] w-full">
@@ -46,31 +45,31 @@ export function ServerGrowthChart() {
             accessibilityLayer
             data={chartData}
             margin={{
-              left: 12,
+              left: -20,
               right: 12,
             }}
           >
-            <CartesianGrid vertical={false} />
+            <CartesianGrid vertical={false} horizontal={false} />
              <YAxis
               tickLine={false}
               axisLine={false}
               tickMargin={8}
               tickFormatter={(value) => value.toString()}
+              domain={[160, 260]}
             />
             <XAxis
               dataKey="month"
               tickLine={false}
               axisLine={false}
               tickMargin={8}
-              tickFormatter={(value) => value.slice(0, 3)}
             />
             <Tooltip
-              cursor={false}
-              content={<ChartTooltipContent hideLabel />}
+              cursor={{stroke: 'hsl(var(--border))', strokeWidth: 2, strokeDasharray: "3 3"}}
+              content={<ChartTooltipContent indicator="dot" hideLabel />}
             />
             <Line
               dataKey="members"
-              type="natural"
+              type="monotone"
               stroke="var(--color-members)"
               strokeWidth={2}
               dot={false}
@@ -78,14 +77,6 @@ export function ServerGrowthChart() {
           </LineChart>
         </ChartContainer>
       </CardContent>
-      <CardFooter className="flex-col items-start gap-2 text-sm">
-        <div className="flex gap-2 font-medium leading-none">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
-        </div>
-        <div className="leading-none text-muted-foreground">
-          Showing total members over the last 6 months
-        </div>
-      </CardFooter>
     </Card>
   );
 }

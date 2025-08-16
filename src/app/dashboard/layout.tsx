@@ -2,9 +2,14 @@
 import Link from "next/link";
 import {
   LayoutDashboard,
+  Users,
+  Shield,
+  Bell,
   Settings,
-  BotMessageSquare,
-  User,
+  ShieldCheck,
+  Menu,
+  Clock,
+  MessageSquare,
 } from "lucide-react";
 import {
   SidebarProvider,
@@ -15,10 +20,8 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
-  SidebarInset,
-  SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
 export default function DashboardLayout({
   children,
@@ -30,8 +33,10 @@ export default function DashboardLayout({
       <Sidebar>
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
-            <BotMessageSquare className="w-8 h-8 text-primary" />
-            <h1 className="text-xl font-semibold">Discord</h1>
+            <Button variant="ghost" size="icon" className="rounded-full bg-primary">
+              <Shield className="w-5 h-5 text-primary-foreground" />
+            </Button>
+            <h1 className="text-xl font-semibold">Moderation</h1>
           </div>
         </SidebarHeader>
         <SidebarContent>
@@ -39,31 +44,53 @@ export default function DashboardLayout({
             <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard" isActive>
                 <LayoutDashboard />
-                Overview
+                Dashboard
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="#">
-                <Settings />
-                Settings
+                <Users />
+                Members
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <Shield />
+                Roles
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <Bell />
+                Announcements
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <ShieldCheck />
+                Auto-Mod
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <Menu />
+                Features
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <Clock />
+                Audit Logs
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
-          <div className="flex items-center gap-3 p-2 rounded-md bg-card/50">
-            <Avatar className="h-9 w-9">
-              <AvatarImage src="https://placehold.co/100x100.png" alt="@shadcn" data-ai-hint="user avatar" />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col">
-              <p className="text-sm font-medium">Server Admin</p>
-              <p className="text-xs text-muted-foreground">admin@discord.com</p>
-            </div>
-          </div>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset>{children}</SidebarInset>
+      <main className="flex-1">
+        {children}
+      </main>
     </SidebarProvider>
   );
 }
