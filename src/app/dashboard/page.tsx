@@ -3,10 +3,10 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  CardDescription,
 } from "@/components/ui/card";
-import { Users, Signal, MessageSquare, Bell } from "lucide-react";
+import { Users, Signal, MessageSquare, List, Dot } from "lucide-react";
 import { ServerGrowthChart } from "@/components/server-growth-chart";
-import { ChannelActivityChart } from "@/components/channel-activity-chart";
 import { Button } from "@/components/ui/button";
 
 export default function DashboardPage() {
@@ -27,50 +27,109 @@ export default function DashboardPage() {
           </Button>
         </div>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Members</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">12,409</div>
-            <p className="text-xs text-muted-foreground">
-              +1.5% from last month
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Online Now</CardTitle>
-            <Signal className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">3,012</div>
-            <p className="text-xs text-muted-foreground">
-              +201 since last hour
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Messages Sent</CardTitle>
-            <MessageSquare className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">8,345</div>
-            <p className="text-xs text-muted-foreground">
-              +12% from yesterday
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
-        <div className="col-span-1 lg:col-span-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Total Members</CardTitle>
+                <Users className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">12,409</div>
+                <p className="text-xs text-muted-foreground">
+                  +1.5% from last month
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Online Now</CardTitle>
+                <Signal className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">3,012</div>
+                <p className="text-xs text-muted-foreground">
+                  +201 since last hour
+                </p>
+              </CardContent>
+            </Card>
+          </div>
           <ServerGrowthChart />
         </div>
-        <div className="col-span-1 lg:col-span-3">
-          <ChannelActivityChart />
+        <div className="space-y-4">
+          <Card className="h-fit">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">
+                Messages Sent
+              </CardTitle>
+              <MessageSquare className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">8,345</div>
+              <p className="text-xs text-muted-foreground">
+                +12% from yesterday
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Recent Activity</CardTitle>
+              <CardDescription>
+                89 messages in the last 24 hours.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex items-center gap-4">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                  <MessageSquare className="h-4 w-4" />
+                </div>
+                <div className="text-sm">
+                  <p className="font-medium">#general</p>
+                  <p className="text-muted-foreground">New message from @user1</p>
+                </div>
+                <time className="ml-auto text-xs text-muted-foreground">
+                  5m ago
+                </time>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                  <MessageSquare className="h-4 w-4" />
+                </div>
+                <div className="text-sm">
+                  <p className="font-medium">#gaming</p>
+                  <p className="text-muted-foreground">New message from @user2</p>
+                </div>
+                <time className="ml-auto text-xs text-muted-foreground">
+                  12m ago
+                </time>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                  <MessageSquare className="h-4 w-4" />
+                </div>
+                <div className="text-sm">
+                  <p className="font-medium">#music</p>
+                  <p className="text-muted-foreground">New message from @user3</p>
+                </div>
+                <time className="ml-auto text-xs text-muted-foreground">
+                  30m ago
+                </time>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                  <MessageSquare className="h-4 w-4" />
+                </div>
+                <div className="text-sm">
+                  <p className="font-medium">#general</p>
+                  <p className="text-muted-foreground">New message from @user4</p>
+                </div>
+                <time className="ml-auto text-xs text-muted-foreground">
+                  1h ago
+                </time>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>
