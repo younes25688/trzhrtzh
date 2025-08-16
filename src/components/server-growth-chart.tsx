@@ -35,7 +35,7 @@ const chartConfig = {
 
 export function ServerGrowthChart() {
   return (
-    <Card>
+    <Card className="transition-transform duration-300 ease-in-out hover:scale-105">
       <CardHeader>
         <CardTitle>Server Growth</CardTitle>
       </CardHeader>
