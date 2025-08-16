@@ -81,7 +81,7 @@ export default function DashboardPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 h-[250px] overflow-y-auto">
-              <div className="flex items-center gap-4 p-2 rounded-md transition-transform duration-300 ease-in-out hover:scale-105">
+              <div className="flex items-center gap-4 p-2 rounded-md transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground">
                   <MessageSquare className="h-4 w-4" />
                 </div>
@@ -93,7 +93,7 @@ export default function DashboardPage() {
                   5m ago
                 </time>
               </div>
-              <div className="flex items-center gap-4 p-2 rounded-md transition-transform duration-300 ease-in-out hover:scale-105">
+              <div className="flex items-center gap-4 p-2 rounded-md transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground">
                   <MessageSquare className="h-4 w-4" />
                 </div>
@@ -105,7 +105,7 @@ export default function DashboardPage() {
                   12m ago
                 </time>
               </div>
-              <div className="flex items-center gap-4 p-2 rounded-md transition-transform duration-300 ease-in-out hover:scale-105">
+              <div className="flex items-center gap-4 p-2 rounded-md transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground">
                   <MessageSquare className="h-4 w-4" />
                 </div>
