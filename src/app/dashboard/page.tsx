@@ -31,7 +31,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <Card className="relative transition-transform duration-300 ease-in-out hover:scale-[1.02] hover:z-10 hover:shadow-xl">
+            <Card className="relative transition-all duration-300 ease-in-out hover:scale-[1.02] hover:z-10 hover:shadow-lg">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Total Members</CardTitle>
                 <Users className="h-4 w-4 text-muted-foreground" />
@@ -43,7 +43,7 @@ export default function DashboardPage() {
                 </p>
               </CardContent>
             </Card>
-            <Card className="relative transition-transform duration-300 ease-in-out hover:scale-[1.02] hover:z-10 hover:shadow-xl">
+            <Card className="relative transition-all duration-300 ease-in-out hover:scale-[1.02] hover:z-10 hover:shadow-lg">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Online Now</CardTitle>
                 <Signal className="h-4 w-4 text-muted-foreground" />
@@ -59,7 +59,7 @@ export default function DashboardPage() {
           <ServerGrowthChart />
         </div>
         <div className="space-y-4">
-          <Card className="relative h-fit transition-transform duration-300 ease-in-out hover:scale-[1.02] hover:z-10 hover:shadow-xl">
+          <Card className="relative h-fit transition-all duration-300 ease-in-out hover:scale-[1.02] hover:z-10 hover:shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
                 Messages Sent
@@ -73,7 +73,7 @@ export default function DashboardPage() {
               </p>
             </CardContent>
           </Card>
-          <Card className="relative transition-transform duration-300 ease-in-out hover:scale-[1.02] hover:z-10 hover:shadow-xl">
+          <Card className="relative transition-all duration-300 ease-in-out hover:scale-[1.02] hover:z-10 hover:shadow-lg">
             <CardHeader>
               <CardTitle>Recent Activity</CardTitle>
               <CardDescription>
