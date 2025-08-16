@@ -1,3 +1,4 @@
+
 import {
   Card,
   CardContent,
@@ -79,7 +80,7 @@ export default function DashboardPage() {
                 89 messages in the last 24 hours.
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 h-[250px] overflow-y-auto">
               <div className="flex items-center gap-4 p-2 rounded-md transition-transform duration-300 ease-in-out hover:scale-105">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground">
                   <MessageSquare className="h-4 w-4" />
