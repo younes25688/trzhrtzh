@@ -2,7 +2,7 @@
 "use client";
 
 import { TrendingUp } from "lucide-react";
-import { CartesianGrid, Line, LineChart, XAxis, YAxis, Tooltip } from "recharts";
+import { CartesianGrid, Line, LineChart, XAxis, YAxis, Tooltip, Area, AreaChart } from "recharts";
 
 import {
   Card,
@@ -41,7 +41,7 @@ export function ServerGrowthChart() {
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="aspect-auto h-[250px] w-full">
-          <LineChart
+          <AreaChart
             accessibilityLayer
             data={chartData}
             margin={{
@@ -49,7 +49,7 @@ export function ServerGrowthChart() {
               right: 12,
             }}
           >
-            <CartesianGrid vertical={false} horizontal={false} />
+            <CartesianGrid vertical={false} horizontal={true} />
              <YAxis
               tickLine={false}
               axisLine={false}
@@ -67,6 +67,27 @@ export function ServerGrowthChart() {
               cursor={{stroke: 'hsl(var(--border))', strokeWidth: 2, strokeDasharray: "3 3"}}
               content={<ChartTooltipContent indicator="dot" hideLabel />}
             />
+            <defs>
+                <linearGradient id="fillMembers" x1="0" y1="0" x2="0" y2="1">
+                  <stop
+                    offset="5%"
+                    stopColor="var(--color-members)"
+                    stopOpacity={0.8}
+                  />
+                  <stop
+                    offset="95%"
+                    stopColor="var(--color-members)"
+                    stopOpacity={0.1}
+                  />
+                </linearGradient>
+              </defs>
+            <Area
+                dataKey="members"
+                type="monotone"
+                fill="url(#fillMembers)"
+                strokeWidth={2}
+                stackId="a"
+              />
             <Line
               dataKey="members"
               type="monotone"
@@ -74,7 +95,7 @@ export function ServerGrowthChart() {
               strokeWidth={2}
               dot={false}
             />
-          </LineChart>
+          </AreaChart>
         </ChartContainer>
       </CardContent>
     </Card>
