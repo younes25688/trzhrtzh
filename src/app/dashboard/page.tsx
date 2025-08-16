@@ -1,4 +1,3 @@
-
 import {
   Card,
   CardContent,
@@ -12,18 +11,19 @@ import { Button } from "@/components/ui/button";
 
 export default function DashboardPage() {
   return (
-    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
+    <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">
       <div className="flex items-center justify-between space-y-2">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Server Overview</h2>
-          <p className="text-muted-foreground">Key metrics for your Discord server.</p>
+          <h2 className="text-3xl font-bold tracking-tight">
+            Welcome Back, Admin!
+          </h2>
+          <p className="text-muted-foreground">
+            Here's a summary of your server's activity.
+          </p>
         </div>
         <div className="flex items-center space-x-2">
           <Button variant="outline" size="sm" className="bg-card">
-            <Users className="mr-2 h-4 w-4" /> 7 Members
-          </Button>
-          <Button variant="outline" size="sm" className="bg-card">
-            <Bell className="mr-2 h-4 w-4" /> 2
+            <Signal className="mr-2 h-4 w-4" /> 2 Online
           </Button>
         </div>
       </div>
@@ -34,7 +34,10 @@ export default function DashboardPage() {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">7</div>
+            <div className="text-2xl font-bold">12,409</div>
+            <p className="text-xs text-muted-foreground">
+              +1.5% from last month
+            </p>
           </CardContent>
         </Card>
         <Card>
@@ -43,7 +46,10 @@ export default function DashboardPage() {
             <Signal className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">2</div>
+            <div className="text-2xl font-bold">3,012</div>
+            <p className="text-xs text-muted-foreground">
+              +201 since last hour
+            </p>
           </CardContent>
         </Card>
         <Card>
@@ -52,16 +58,19 @@ export default function DashboardPage() {
             <MessageSquare className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+10,876</div>
+            <div className="text-2xl font-bold">8,345</div>
+            <p className="text-xs text-muted-foreground">
+              +12% from yesterday
+            </p>
           </CardContent>
         </Card>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
         <div className="col-span-1 lg:col-span-4">
-           <ServerGrowthChart />
+          <ServerGrowthChart />
         </div>
         <div className="col-span-1 lg:col-span-3">
-           <ChannelActivityChart />
+          <ChannelActivityChart />
         </div>
       </div>
     </div>
