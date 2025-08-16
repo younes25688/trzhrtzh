@@ -33,7 +33,7 @@ export default function DashboardLayout({
       <Sidebar>
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
-            <Button variant="ghost" size="icon" className="rounded-full bg-card">
+            <Button variant="ghost" size="icon" className="rounded-full bg-background">
               <Shield className="w-5 h-5 text-primary" />
             </Button>
             <h1 className="text-xl font-semibold">Moderation</h1>
