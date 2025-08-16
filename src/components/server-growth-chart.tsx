@@ -77,7 +77,7 @@ export function ServerGrowthChart() {
                   <stop
                     offset="95%"
                     stopColor="var(--color-members)"
-                    stopOpacity={0.05}
+                    stopOpacity={0}
                   />
                 </linearGradient>
               </defs>
