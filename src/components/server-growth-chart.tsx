@@ -45,8 +45,10 @@ export function ServerGrowthChart() {
             accessibilityLayer
             data={chartData}
             margin={{
-              left: -20,
-              right: 12,
+              left: 0,
+              right: 0,
+              top: 0,
+              bottom: 0,
             }}
           >
             <CartesianGrid vertical={false} horizontal={true} />
@@ -72,7 +74,7 @@ export function ServerGrowthChart() {
                   <stop
                     offset="5%"
                     stopColor="var(--color-members)"
-                    stopOpacity={0.4}
+                    stopOpacity={0.1}
                   />
                   <stop
                     offset="95%"
