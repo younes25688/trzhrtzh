@@ -72,12 +72,12 @@ export function ServerGrowthChart() {
                   <stop
                     offset="5%"
                     stopColor="var(--color-members)"
-                    stopOpacity={0.8}
+                    stopOpacity={0.4}
                   />
                   <stop
                     offset="95%"
                     stopColor="var(--color-members)"
-                    stopOpacity={0.1}
+                    stopOpacity={0.05}
                   />
                 </linearGradient>
               </defs>
@@ -85,16 +85,10 @@ export function ServerGrowthChart() {
                 dataKey="members"
                 type="monotone"
                 fill="url(#fillMembers)"
+                stroke="var(--color-members)"
                 strokeWidth={2}
                 stackId="a"
               />
-            <Line
-              dataKey="members"
-              type="monotone"
-              stroke="var(--color-members)"
-              strokeWidth={2}
-              dot={false}
-            />
           </AreaChart>
         </ChartContainer>
       </CardContent>
