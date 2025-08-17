@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -21,6 +22,8 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
+import { X } from "lucide-react";
 
 interface EditCommandDialogProps {
   commandTitle: string;
@@ -33,6 +36,25 @@ const roles = ["Admin", "Moderator", "Member", "VIP"];
 const channels = ["#general", "#announcements", "#gaming", "#support"];
 
 export function EditCommandDialog({ commandTitle, isOpen, onClose }: EditCommandDialogProps) {
+  const [aliases, setAliases] = useState<string[]>([]);
+  const [aliasInput, setAliasInput] = useState("");
+
+  const handleAliasKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      const newAlias = aliasInput.trim();
+      if (newAlias && !aliases.includes(newAlias)) {
+        setAliases([...aliases, newAlias]);
+      }
+      setAliasInput("");
+    }
+  };
+
+  const removeAlias = (aliasToRemove: string) => {
+    setAliases(aliases.filter(alias => alias !== aliasToRemove));
+  };
+
+
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[600px] bg-card/80 backdrop-blur-sm">
@@ -48,7 +70,24 @@ export function EditCommandDialog({ commandTitle, isOpen, onClose }: EditCommand
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2">
                 <Label htmlFor="aliases">ALIASES</Label>
-                <Input id="aliases" placeholder="e.g., p, profile-card" className="mt-1" />
+                 <div className="flex flex-wrap items-center gap-2 rounded-md border border-input bg-background p-2 mt-1">
+                  {aliases.map(alias => (
+                    <Badge key={alias} variant="secondary" className="flex items-center gap-1">
+                      {alias}
+                      <button onClick={() => removeAlias(alias)} className="rounded-full hover:bg-muted-foreground/20">
+                        <X className="h-3 w-3" />
+                      </button>
+                    </Badge>
+                  ))}
+                  <Input
+                    id="aliases"
+                    placeholder="Add an alias..."
+                    value={aliasInput}
+                    onChange={(e) => setAliasInput(e.target.value)}
+                    onKeyDown={handleAliasKeyDown}
+                    className="flex-1 h-auto p-0 bg-transparent border-0 shadow-none focus-visible:ring-0"
+                  />
+                </div>
               </div>
               <div>
                 <Label htmlFor="enabled-roles">ENABLED ROLES</Label>
