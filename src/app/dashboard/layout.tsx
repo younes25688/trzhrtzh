@@ -87,7 +87,7 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="#">
+              <SidebarMenuButton href="/dashboard/utility">
                 <Wrench />
                 Utility
               </SidebarMenuButton>
