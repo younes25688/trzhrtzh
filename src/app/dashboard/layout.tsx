@@ -124,18 +124,15 @@ export default function DashboardLayout({
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
-        <div className="flex items-center gap-2 p-2">
-            <Avatar className="h-8 w-8">
+        <div className="flex items-center gap-3 p-2">
+            <Avatar className="h-9 w-9">
               <AvatarImage src="https://placehold.co/100x100.png" alt="User avatar" data-ai-hint="user avatar" />
-              <AvatarFallback>N</AvatarFallback>
+              <AvatarFallback>A</AvatarFallback>
             </Avatar>
             <div className="flex-1 overflow-hidden">
-                <p className="text-sm font-semibold truncate">Nader</p>
-                <p className="text-xs text-muted-foreground truncate">nader@example.com</p>
+                <p className="text-sm font-semibold truncate">Admin</p>
+                <p className="text-xs text-muted-foreground truncate">admin@example.com</p>
             </div>
-            <Button variant="ghost" size="icon">
-                <ChevronRight />
-            </Button>
         </div>
         </SidebarFooter>
       </Sidebar>
