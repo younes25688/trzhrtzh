@@ -56,11 +56,10 @@ const last30DaysData = {
     messagesSent: 4532,
     newMembers: 890,
     serverGrowth: [
-        { x: "Day 1", y: 1100 },
-        { x: "Day 8", y: 1500 },
-        { x: "Day 15", y: 2200 },
-        { x: "Day 22", y: 2600 },
-        { x: "Day 30", y: 2800 },
+        { x: "Week 1", y: 1100 },
+        { x: "Week 2", y: 1500 },
+        { x: "Week 3", y: 2200 },
+        { x: "Week 4", y: 2800 },
     ],
     weeklyActivity: [
         { x: "Mon", y: 70 },
