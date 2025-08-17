@@ -1,7 +1,8 @@
 
 "use client";
 
-import { MoveRight, UserCircle, User, Image, Server, Gift, Vote, ThumbsUp, Wrench, Check, CircleDollarSign, Dice5, Link as LinkIcon, Signal, Users as UsersIcon, Award } from "lucide-react";
+import { useState } from "react";
+import { MoveRight, UserCircle, User, Image, Server, Gift, Vote, ThumbsUp, Wrench, Check, CircleDollarSign, Dice5, Link as LinkIcon, Signal, Users as UsersIcon, Award, Pencil } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
@@ -95,6 +96,12 @@ const utilityCommands = [
 
 
 export default function UtilityPage() {
+  const [enabledCommands, setEnabledCommands] = useState<Record<string, boolean>>({});
+
+  const handleSwitchChange = (commandTitle: string, checked: boolean) => {
+    setEnabledCommands(prev => ({ ...prev, [commandTitle]: checked }));
+  };
+
   return (
     <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">
       <div className="flex items-center justify-between">
@@ -121,7 +128,17 @@ export default function UtilityPage() {
                 </div>
                 <CardTitle className="text-lg font-semibold tracking-tight">{command.title}</CardTitle>
               </div>
-              <Switch aria-label={`Toggle ${command.title}`} />
+              <div className="flex items-center gap-2">
+                {enabledCommands[command.title] && (
+                    <Button variant="ghost" size="icon">
+                        <Pencil className="h-4 w-4" />
+                    </Button>
+                )}
+                <Switch
+                    aria-label={`Toggle ${command.title}`}
+                    onCheckedChange={(checked) => handleSwitchChange(command.title, checked)}
+                />
+              </div>
             </CardHeader>
             <CardContent>
               <CardDescription>{command.description}</CardDescription>
