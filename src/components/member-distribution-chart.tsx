@@ -17,8 +17,6 @@ const data = [
   { name: "Inactive", value: 300 },
 ];
 
-const COLORS = ["#0088FE", "#00C49F", "#FFBB28"];
-
 const chartConfig = {
     members: {
       label: "Members",
@@ -65,8 +63,8 @@ export function MemberDistributionChart() {
               dataKey="value"
               strokeWidth={0}
             >
-              {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={`var(--color-${entry.name.replace(/ /g, "")})`} />
+              {data.map((entry) => (
+                <Cell key={`cell-${entry.name}`} fill={`var(--color-${entry.name.replace(/\s/g, "")})`} />
               ))}
             </Pie>
             <Legend iconType="circle" />
