@@ -85,7 +85,7 @@ export function EditCommandDialog({ commandTitle, isOpen, onClose }: EditCommand
                     value={aliasInput}
                     onChange={(e) => setAliasInput(e.target.value)}
                     onKeyDown={handleAliasKeyDown}
-                    className="flex-1 h-auto p-0 bg-transparent border-0 shadow-none focus-visible:ring-0 focus:outline-none"
+                    className="flex-1 h-auto p-0 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none"
                   />
                 </div>
               </div>
