@@ -66,10 +66,10 @@ const MultiSelect = ({
           <div className="flex flex-wrap items-center gap-2 rounded-md border border-input bg-background p-2 mt-1 min-h-[40px] cursor-pointer">
             {selected.map((item) => (
               <Badge key={item} variant="secondary" className="flex items-center gap-1">
-                {item}
                 <button onClick={(e) => { e.stopPropagation(); handleRemove(item); }} className="rounded-full hover:bg-muted-foreground/20">
                   <X className="h-3 w-3" />
                 </button>
+                {item}
               </Badge>
             ))}
             <div className="flex-1 text-sm text-muted-foreground">{selected.length === 0 ? placeholder : ''}</div>
@@ -143,10 +143,10 @@ export function EditCommandDialog({ commandTitle, isOpen, onClose }: EditCommand
                     <div className="flex flex-wrap items-center gap-2 rounded-md border border-input bg-background p-2 mt-1">
                     {aliases.map(alias => (
                         <Badge key={alias} variant="secondary" className="flex items-center gap-1">
-                        {alias}
                         <button onClick={() => removeAlias(alias)} className="rounded-full hover:bg-muted-foreground/20">
                             <X className="h-3 w-3" />
                         </button>
+                        {alias}
                         </Badge>
                     ))}
                     <Input
