@@ -1,7 +1,7 @@
 
 "use client";
 
-import { MoveRight, UserCircle, User, Image, Server, Gift, Vote, ThumbsUp, Wrench, Check } from "lucide-react";
+import { MoveRight, UserCircle, User, Image, Server, Gift, Vote, ThumbsUp, Wrench, Check, CircleDollarSign, Dice5, Link as LinkIcon, Signal, Users as UsersIcon, Award } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
@@ -53,6 +53,42 @@ const utilityCommands = [
     icon: <ThumbsUp className="h-6 w-6" />,
     title: "/rep",
     description: "Awards a reputation point to someone. It can only be used once every 24 hours.",
+    tags: ["fun"],
+  },
+  {
+    icon: <CircleDollarSign className="h-6 w-6" />,
+    title: "/credits",
+    description: "Displays your balance or the balance of another user.",
+    tags: ["utility"],
+  },
+  {
+    icon: <Dice5 className="h-6 w-6" />,
+    title: "/roll",
+    description: "Rolls dice for a random result.",
+    tags: ["fun"],
+  },
+  {
+    icon: <LinkIcon className="h-6 w-6" />,
+    title: "/short",
+    description: "Creates a shortened version of a URL.",
+    tags: ["utility"],
+  },
+  {
+    icon: <Signal className="h-6 w-6" />,
+    title: "/ping",
+    description: "Measures the bot's latency.",
+    tags: ["utility"],
+  },
+  {
+    icon: <UsersIcon className="h-6 w-6" />,
+    title: "/roles",
+    description: "Retrieves a list of server roles along with their member counts.",
+    tags: ["utility"],
+  },
+  {
+    icon: <Award className="h-6 w-6" />,
+    title: "/points",
+    description: "Server-specific points that can be awarded by moderators.",
     tags: ["fun"],
   },
 ];
