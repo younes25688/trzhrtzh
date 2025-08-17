@@ -1,5 +1,8 @@
 
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Users,
@@ -28,6 +31,8 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+
   return (
     <SidebarProvider>
       <Sidebar className="bg-background">
@@ -63,10 +68,12 @@ export default function DashboardLayout({
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/dashboard" isActive>
-                <LayoutDashboard />
-                Dashboard
-              </SidebarMenuButton>
+              <Link href="/dashboard">
+                <SidebarMenuButton isActive={pathname === '/dashboard'}>
+                  <LayoutDashboard />
+                  Dashboard
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="#">
@@ -87,10 +94,12 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/dashboard/utility">
-                <Wrench />
-                Utility
-              </SidebarMenuButton>
+               <Link href="/dashboard/utility">
+                <SidebarMenuButton isActive={pathname === '/dashboard/utility'}>
+                  <Wrench />
+                  Utility
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton href="#">
