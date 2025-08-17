@@ -3,17 +3,9 @@
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts";
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
   ChartContainer,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { BarChart as BarChartIcon } from "lucide-react";
-
 
 const chartConfig = {
   y: {
@@ -29,35 +21,27 @@ interface ChannelActivityChartProps {
 
 export function ChannelActivityChart({ data, dataKey }: ChannelActivityChartProps) {
   return (
-    <Card className="bg-card/50 backdrop-blur-sm h-full">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-            <BarChartIcon className="h-5 w-5 text-primary" />
-            Weekly Activity
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <ChartContainer config={chartConfig} className="aspect-auto h-[250px] w-full">
-          <BarChart accessibilityLayer data={data} margin={{ top: 20 }}>
-            <CartesianGrid horizontal={true} vertical={false} strokeDasharray="3 3"/>
-            <YAxis
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-            />
-            <XAxis dataKey={dataKey} type="category" tickLine={false} tickMargin={10} axisLine={false} />
-            <Tooltip
-                cursor={false}
-                content={<ChartTooltipContent indicator="dot" />}
-              />
-            <Bar
-              dataKey="y"
-              fill="var(--color-y)"
-              radius={[4, 4, 0, 0]}
-            />
-          </BarChart>
-        </ChartContainer>
-      </CardContent>
-    </Card>
+    <ChartContainer config={chartConfig} className="aspect-auto h-[250px] w-full">
+      <BarChart accessibilityLayer data={data} margin={{ top: 20 }}>
+        <CartesianGrid horizontal={true} vertical={false} strokeDasharray="3 3"/>
+        <YAxis
+          tickLine={false}
+          axisLine={false}
+          tickMargin={8}
+        />
+        <XAxis dataKey={dataKey} type="category" tickLine={false} tickMargin={10} axisLine={false} />
+        <Tooltip
+            cursor={false}
+            content={<ChartTooltipContent indicator="dot" />}
+          />
+        <Bar
+          dataKey="y"
+          fill="var(--color-y)"
+          radius={[4, 4, 0, 0]}
+        />
+      </BarChart>
+    </ChartContainer>
   );
 }
+
+    

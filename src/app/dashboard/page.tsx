@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Users, MessageSquare, UserPlus } from "lucide-react";
+import { Users, MessageSquare, UserPlus, MessageCircle, BarChart as BarChartIcon } from "lucide-react";
 import { ServerGrowthChart } from "@/components/server-growth-chart";
 import { ChannelActivityChart } from "@/components/channel-activity-chart";
 import { MemberDistributionChart } from "@/components/member-distribution-chart";
@@ -219,25 +219,40 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
-        <div className="col-span-1 lg:col-span-4">
-          <ServerGrowthChart 
-            data={data.serverGrowth} 
-            title={growthLabel}
-            dataKey="x"
-          />
-        </div>
+        <Card className="col-span-1 lg:col-span-4 bg-card/50 backdrop-blur-sm h-full">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <MessageCircle className="h-5 w-5 text-primary" />
+                    {growthLabel}
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <ServerGrowthChart 
+                    data={data.serverGrowth} 
+                    dataKey="x"
+                />
+            </CardContent>
+        </Card>
         <div className="col-span-1 lg:col-span-3">
           <MemberDistributionChart data={data.memberDistribution} />
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
-        <div className="col-span-1 lg:col-span-4">
-          <ChannelActivityChart 
-            data={data.weeklyActivity}
-            dataKey="x"
-          />
-        </div>
+         <Card className="col-span-1 lg:col-span-4 bg-card/50 backdrop-blur-sm h-full">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <BarChartIcon className="h-5 w-5 text-primary" />
+                    Weekly Activity
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <ChannelActivityChart 
+                    data={data.weeklyActivity}
+                    dataKey="x"
+                />
+            </CardContent>
+        </Card>
         <div className="col-span-1 lg:col-span-3">
           <RecentActivity />
         </div>
@@ -245,3 +260,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
