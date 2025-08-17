@@ -31,7 +31,7 @@ const chartConfig = {
     },
     Inactive: {
       label: "Inactive",
-      color: "hsl(var(--chart-3))",
+      color: "hsl(var(--chart-5))",
     },
   }
 
@@ -55,7 +55,7 @@ export function MemberDistributionChart() {
             <Pie
               data={data}
               cx="50%"
-              cy="50%"
+              cy="45%"
               labelLine={false}
               outerRadius={80}
               innerRadius={60}
@@ -68,10 +68,10 @@ export function MemberDistributionChart() {
             </Pie>
             <Legend
                 iconType="circle"
-                layout="vertical"
-                verticalAlign="middle"
-                align="right"
-                wrapperStyle={{ right: -20 }}
+                layout="horizontal"
+                verticalAlign="bottom"
+                align="center"
+                wrapperStyle={{paddingTop: 20}}
               />
           </PieChart>
           </ResponsiveContainer>
