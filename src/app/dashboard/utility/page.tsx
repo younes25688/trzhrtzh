@@ -99,7 +99,7 @@ export default function UtilityPage() {
           <Check className="mr-2 h-4 w-4" /> Save Changes
         </Button>
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {utilityCommands.map((command) => (
           <Card key={command.title} className="bg-card/50 backdrop-blur-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
