@@ -27,11 +27,11 @@ const chartConfig = {
     },
     OldMembers: {
       label: "Old Members",
-      color: "hsl(var(--chart-2))",
+      color: "hsl(var(--chart-4))",
     },
     Inactive: {
       label: "Inactive",
-      color: "hsl(var(--chart-3))",
+      color: "hsl(var(--chart-5))",
     },
   }
 
