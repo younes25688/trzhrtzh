@@ -12,24 +12,24 @@ import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
 import { Users } from "lucide-react";
 
 const data = [
-  { name: "New Members", value: 400 },
-  { name: "Old Members", value: 300 },
-  { name: "Inactive", value: 300 },
+  { name: "New Members", value: 400, fill: "var(--color-NewMembers)" },
+  { name: "Old Members", value: 300, fill: "var(--color-OldMembers)" },
+  { name: "Inactive", value: 300, fill: "var(--color-Inactive)" },
 ];
 
 const chartConfig = {
     members: {
       label: "Members",
     },
-    "New Members": {
+    NewMembers: {
       label: "New Members",
       color: "hsl(var(--chart-1))",
     },
-    "Old Members": {
+    OldMembers: {
       label: "Old Members",
       color: "hsl(var(--chart-2))",
     },
-    "Inactive": {
+    Inactive: {
       label: "Inactive",
       color: "hsl(var(--chart-3))",
     },
@@ -59,12 +59,11 @@ export function MemberDistributionChart() {
               labelLine={false}
               outerRadius={100}
               innerRadius={70}
-              fill="#8884d8"
               dataKey="value"
               strokeWidth={0}
             >
-              {data.map((entry) => (
-                <Cell key={`cell-${entry.name}`} fill={`var(--color-${entry.name.replace(/\s/g, "")})`} />
+              {data.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={entry.fill} />
               ))}
             </Pie>
             <Legend iconType="circle" />
