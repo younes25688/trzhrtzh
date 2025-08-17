@@ -12,7 +12,8 @@ import {
   BarChart2,
   Hash,
   FileText,
-  Wrench
+  Wrench,
+  ChevronRight
 } from "lucide-react";
 import {
   SidebarProvider,
@@ -25,6 +26,7 @@ import {
   SidebarFooter,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function DashboardLayout({
   children,
@@ -122,6 +124,19 @@ export default function DashboardLayout({
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
+        <div className="flex items-center gap-2 p-2">
+            <Avatar className="h-8 w-8">
+              <AvatarImage src="https://placehold.co/100x100.png" alt="User avatar" data-ai-hint="user avatar" />
+              <AvatarFallback>N</AvatarFallback>
+            </Avatar>
+            <div className="flex-1 overflow-hidden">
+                <p className="text-sm font-semibold truncate">Nader</p>
+                <p className="text-xs text-muted-foreground truncate">nader@example.com</p>
+            </div>
+            <Button variant="ghost" size="icon">
+                <ChevronRight />
+            </Button>
+        </div>
         </SidebarFooter>
       </Sidebar>
       <main className="flex-1">
