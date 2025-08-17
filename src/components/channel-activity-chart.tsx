@@ -16,7 +16,7 @@ import { BarChart as BarChartIcon } from "lucide-react";
 
 
 const chartConfig = {
-  messages: {
+  y: {
     label: "Messages",
     color: "hsl(var(--chart-1))",
   },
@@ -51,8 +51,8 @@ export function ChannelActivityChart({ data, dataKey }: ChannelActivityChartProp
                 content={<ChartTooltipContent indicator="dot" />}
               />
             <Bar
-              dataKey="messages"
-              fill="var(--color-messages)"
+              dataKey="y"
+              fill="var(--color-y)"
               radius={[4, 4, 0, 0]}
             />
           </BarChart>

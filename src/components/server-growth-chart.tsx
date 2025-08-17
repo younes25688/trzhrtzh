@@ -20,6 +20,10 @@ const chartConfig = {
     label: "Messages",
     color: "hsl(var(--chart-1))",
   },
+  y: {
+    label: "Messages",
+    color: "hsl(var(--chart-1))",
+  }
 };
 
 interface ServerGrowthChartProps {
@@ -70,21 +74,21 @@ export function ServerGrowthChart({ data, title, dataKey }: ServerGrowthChartPro
                 <linearGradient id="fillMembers" x1="0" y1="0" x2="0" y2="1">
                   <stop
                     offset="5%"
-                    stopColor="var(--color-members)"
+                    stopColor="var(--color-y)"
                     stopOpacity={0.4}
                   />
                   <stop
                     offset="95%"
-                    stopColor="var(--color-members)"
+                    stopColor="var(--color-y)"
                     stopOpacity={0.05}
                   />
                 </linearGradient>
               </defs>
             <Area
-                dataKey="members"
+                dataKey="y"
                 type="monotone"
                 fill="url(#fillMembers)"
-                stroke="var(--color-members)"
+                stroke="var(--color-y)"
                 strokeWidth={2}
                 stackId="a"
               />

@@ -21,27 +21,27 @@ const allTimeData = {
   messagesSent: 10876,
   newMembers: 2350,
   serverGrowth: [
-    { month: "Jan", members: 1200 },
-    { month: "Feb", members: 2400 },
-    { month: "Mar", members: 2800 },
-    { month: "Apr", members: 2500 },
-    { month: "May", members: 4200 },
-    { month: "Jun", members: 4400 },
-    { month: "Jul", members: 4000 },
-    { month: "Aug", members: 4900 },
-    { month: "Sep", members: 5300 },
-    { month: "Oct", members: 5800 },
-    { month: "Nov", members: 6200 },
-    { month: "Dec", members: 6500 },
+    { x: "Jan", y: 1200 },
+    { x: "Feb", y: 2400 },
+    { x: "Mar", y: 2800 },
+    { x: "Apr", y: 2500 },
+    { x: "May", y: 4200 },
+    { x: "Jun", y: 4400 },
+    { x: "Jul", y: 4000 },
+    { x: "Aug", y: 4900 },
+    { x: "Sep", y: 5300 },
+    { x: "Oct", y: 5800 },
+    { x: "Nov", y: 6200 },
+    { x: "Dec", y: 6500 },
   ],
   weeklyActivity: [
-    { day: "Mon", messages: 80 },
-    { day: "Tue", messages: 120 },
-    { day: "Wed", messages: 160 },
-    { day: "Thu", messages: 180 },
-    { day: "Fri", messages: 160 },
-    { day: "Sat", messages: 120 },
-    { day: "Sun", messages: 80 },
+    { x: "Mon", y: 80 },
+    { x: "Tue", y: 120 },
+    { x: "Wed", y: 160 },
+    { x: "Thu", y: 180 },
+    { x: "Fri", y: 160 },
+    { x: "Sat", y: 120 },
+    { x: "Sun", y: 80 },
   ],
   memberDistribution: [
     { name: "New Members", value: 400, fill: "var(--color-NewMembers)" },
@@ -56,19 +56,19 @@ const last30DaysData = {
     messagesSent: 4532,
     newMembers: 890,
     serverGrowth: [
-        { month: "Week 1", members: 1100 },
-        { month: "Week 2", members: 1500 },
-        { month: "Week 3", members: 2200 },
-        { month: "Week 4", members: 2600 },
+        { x: "Week 1", y: 1100 },
+        { x: "Week 2", y: 1500 },
+        { x: "Week 3", y: 2200 },
+        { x: "Week 4", y: 2600 },
     ],
     weeklyActivity: [
-        { day: "Mon", messages: 70 },
-        { day: "Tue", messages: 90 },
-        { day: "Wed", messages: 130 },
-        { day: "Thu", messages: 110 },
-        { day: "Fri", messages: 150 },
-        { day: "Sat", messages: 100 },
-        { day: "Sun", messages: 60 },
+        { x: "Mon", y: 70 },
+        { x: "Tue", y: 90 },
+        { x: "Wed", y: 130 },
+        { x: "Thu", y: 110 },
+        { x: "Fri", y: 150 },
+        { x: "Sat", y: 100 },
+        { x: "Sun", y: 60 },
     ],
     memberDistribution: [
         { name: "New Members", value: 350, fill: "var(--color-NewMembers)" },
@@ -83,22 +83,22 @@ const last7DaysData = {
     messagesSent: 1250,
     newMembers: 150,
     serverGrowth: [
-        { day: "Sun", members: 50 },
-        { day: "Mon", members: 80 },
-        { day: "Tue", members: 120 },
-        { day: "Wed", members: 100 },
-        { day: "Thu", members: 150 },
-        { day: "Fri", members: 200 },
-        { day: "Sat", members: 180 },
+        { x: "Sun", y: 50 },
+        { x: "Mon", y: 80 },
+        { x: "Tue", y: 120 },
+        { x: "Wed", y: 100 },
+        { x: "Thu", y: 150 },
+        { x: "Fri", y: 200 },
+        { x: "Sat", y: 180 },
     ],
     weeklyActivity: [
-        { day: "Mon", messages: 60 },
-        { day: "Tue", messages: 80 },
-        { day: "Wed", messages: 110 },
-        { day: "Thu", messages: 90 },
-        { day: "Fri", messages: 130 },
-        { day: "Sat", messages: 100 },
-        { day: "Sun", messages: 50 },
+        { x: "Mon", y: 60 },
+        { x: "Tue", y: 80 },
+        { x: "Wed", y: 110 },
+        { x: "Thu", y: 90 },
+        { x: "Fri", y: 130 },
+        { x: "Sat", y: 100 },
+        { x: "Sun", y: 50 },
     ],
     memberDistribution: [
         { name: "New Members", value: 150, fill: "var(--color-NewMembers)" },
@@ -113,24 +113,24 @@ const last24HoursData = {
     messagesSent: 340,
     newMembers: 25,
     serverGrowth: [
-        { hour: "12 AM", members: 10 },
-        { hour: "3 AM", members: 15 },
-        { hour: "6 AM", members: 20 },
-        { hour: "9 AM", members: 25 },
-        { hour: "12 PM", members: 30 },
-        { hour: "3 PM", members: 35 },
-        { hour: "6 PM", members: 40 },
-        { hour: "9 PM", members: 38 },
+        { x: "12 AM", y: 10 },
+        { x: "3 AM", y: 15 },
+        { x: "6 AM", y: 20 },
+        { x: "9 AM", y: 25 },
+        { x: "12 PM", y: 30 },
+        { x: "3 PM", y: 35 },
+        { x: "6 PM", y: 40 },
+        { x: "9 PM", y: 38 },
     ],
     weeklyActivity: [
-        { time: "0-3h", messages: 20 },
-        { time: "3-6h", messages: 35 },
-        { time: "6-9h", messages: 45 },
-        { time: "9-12h", messages: 60 },
-        { time: "12-15h", messages: 70 },
-        { time: "15-18h", messages: 50 },
-        { time: "18-21h", messages: 40 },
-        { time: "21-24h", messages: 30 },
+        { x: "0-3h", y: 20 },
+        { x: "3-6h", y: 35 },
+        { x: "6-9h", y: 45 },
+        { x: "9-12h", y: 60 },
+        { x: "12-15h", y: 70 },
+        { x: "15-18h", y: 50 },
+        { x: "18-21h", y: 40 },
+        { x: "21-24h", y: 30 },
     ],
     memberDistribution: [
         { name: "New Members", value: 25, fill: "var(--color-NewMembers)" },
@@ -140,10 +140,10 @@ const last24HoursData = {
 };
 
 const timeRanges = {
-  "24h": { label: "24h", data: last24HoursData, growthLabel: "Today's Message Growth", growthKey: "hour", activityKey: "time" },
-  "7d": { label: "7d", data: last7DaysData, growthLabel: "Last 7 Days Message Growth", growthKey: "day", activityKey: "day" },
-  "30d": { label: "30d", data: last30DaysData, growthLabel: "Last 30 Days Message Growth", growthKey: "month", activityKey: "day" },
-  "all": { label: "All Time", data: allTimeData, growthLabel: "Monthly Message Growth", growthKey: "month", activityKey: "day" },
+  "24h": { label: "24h", data: last24HoursData, growthLabel: "Today's Message Growth" },
+  "7d": { label: "7d", data: last7DaysData, growthLabel: "Last 7 Days Message Growth" },
+  "30d": { label: "30d", data: last30DaysData, growthLabel: "Last 30 Days Message Growth" },
+  "all": { label: "All Time", data: allTimeData, growthLabel: "Monthly Message Growth" },
 };
 
 type TimeRangeKey = keyof typeof timeRanges;
@@ -151,7 +151,7 @@ type TimeRangeKey = keyof typeof timeRanges;
 export default function DashboardPage() {
   const [timeRange, setTimeRange] = useState<TimeRangeKey>("all");
 
-  const { data, growthLabel, growthKey, activityKey } = timeRanges[timeRange];
+  const { data, growthLabel } = timeRanges[timeRange];
 
   return (
     <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">
@@ -223,7 +223,7 @@ export default function DashboardPage() {
           <ServerGrowthChart 
             data={data.serverGrowth} 
             title={growthLabel}
-            dataKey={growthKey}
+            dataKey="x"
           />
         </div>
         <div className="col-span-1 lg:col-span-3">
@@ -235,7 +235,7 @@ export default function DashboardPage() {
         <div className="col-span-1 lg:col-span-4">
           <ChannelActivityChart 
             data={data.weeklyActivity}
-            dataKey={activityKey}
+            dataKey="x"
           />
         </div>
         <div className="col-span-1 lg:col-span-3">
