@@ -6,6 +6,7 @@ import { MoveRight, UserCircle, User, Image, Server, Gift, Vote, ThumbsUp, Wrenc
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
+import { EditCommandDialog } from "@/components/edit-command-dialog";
 
 const utilityCommands = [
   {
@@ -97,9 +98,18 @@ const utilityCommands = [
 
 export default function UtilityPage() {
   const [enabledCommands, setEnabledCommands] = useState<Record<string, boolean>>({});
+  const [editingCommand, setEditingCommand] = useState<string | null>(null);
 
   const handleSwitchChange = (commandTitle: string, checked: boolean) => {
     setEnabledCommands(prev => ({ ...prev, [commandTitle]: checked }));
+  };
+
+  const openDialog = (commandTitle: string) => {
+    setEditingCommand(commandTitle);
+  };
+
+  const closeDialog = () => {
+    setEditingCommand(null);
   };
 
   return (
@@ -130,7 +140,7 @@ export default function UtilityPage() {
               </div>
               <div className="flex items-center gap-2">
                 {enabledCommands[command.title] && (
-                    <Button variant="outline" size="sm">
+                    <Button variant="outline" size="sm" onClick={() => openDialog(command.title)}>
                         Edit
                     </Button>
                 )}
@@ -146,6 +156,13 @@ export default function UtilityPage() {
           </Card>
         ))}
       </div>
+      {editingCommand && (
+        <EditCommandDialog
+          commandTitle={editingCommand}
+          isOpen={!!editingCommand}
+          onClose={closeDialog}
+        />
+      )}
     </div>
   );
 }
