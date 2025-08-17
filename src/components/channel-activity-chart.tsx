@@ -5,7 +5,6 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -15,15 +14,6 @@ import {
 } from "@/components/ui/chart";
 import { BarChart as BarChartIcon } from "lucide-react";
 
-const chartData = [
-    { day: "Mon", messages: 80 },
-    { day: "Tue", messages: 120 },
-    { day: "Wed", messages: 160 },
-    { day: "Thu", messages: 180 },
-    { day: "Fri", messages: 160 },
-    { day: "Sat", messages: 120 },
-    { day: "Sun", messages: 80 },
-];
 
 const chartConfig = {
   messages: {
@@ -32,7 +22,12 @@ const chartConfig = {
   },
 };
 
-export function ChannelActivityChart() {
+interface ChannelActivityChartProps {
+    data: any[];
+    dataKey: string;
+}
+
+export function ChannelActivityChart({ data, dataKey }: ChannelActivityChartProps) {
   return (
     <Card className="bg-card/50 backdrop-blur-sm h-full">
       <CardHeader>
@@ -43,14 +38,14 @@ export function ChannelActivityChart() {
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="aspect-auto h-[250px] w-full">
-          <BarChart accessibilityLayer data={chartData} margin={{ top: 20 }}>
+          <BarChart accessibilityLayer data={data} margin={{ top: 20 }}>
             <CartesianGrid horizontal={true} vertical={false} strokeDasharray="3 3"/>
             <YAxis
               tickLine={false}
               axisLine={false}
               tickMargin={8}
             />
-            <XAxis dataKey="day" type="category" tickLine={false} tickMargin={10} axisLine={false} />
+            <XAxis dataKey={dataKey} type="category" tickLine={false} tickMargin={10} axisLine={false} />
             <Tooltip
                 cursor={false}
                 content={<ChartTooltipContent indicator="dot" />}

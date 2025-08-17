@@ -11,12 +11,6 @@ import {
 import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
 import { Users } from "lucide-react";
 
-const data = [
-  { name: "New Members", value: 400, fill: "var(--color-NewMembers)" },
-  { name: "Old Members", value: 300, fill: "var(--color-OldMembers)" },
-  { name: "Inactive", value: 300, fill: "var(--color-Inactive)" },
-];
-
 const chartConfig = {
     members: {
       label: "Members",
@@ -35,7 +29,11 @@ const chartConfig = {
     },
   }
 
-export function MemberDistributionChart() {
+interface MemberDistributionChartProps {
+    data: any[];
+}
+
+export function MemberDistributionChart({ data }: MemberDistributionChartProps) {
   return (
     <Card className="bg-card/50 backdrop-blur-sm h-full">
       <CardHeader>
