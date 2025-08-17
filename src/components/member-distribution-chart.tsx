@@ -27,11 +27,11 @@ const chartConfig = {
     },
     OldMembers: {
       label: "Old Members",
-      color: "hsl(var(--chart-4))",
+      color: "hsl(var(--chart-2))",
     },
     Inactive: {
       label: "Inactive",
-      color: "hsl(var(--chart-5))",
+      color: "hsl(var(--chart-3))",
     },
   }
 
@@ -57,8 +57,8 @@ export function MemberDistributionChart() {
               cx="50%"
               cy="50%"
               labelLine={false}
-              outerRadius={100}
-              innerRadius={70}
+              outerRadius={80}
+              innerRadius={60}
               dataKey="value"
               strokeWidth={0}
             >
@@ -66,7 +66,13 @@ export function MemberDistributionChart() {
                 <Cell key={`cell-${index}`} fill={entry.fill} />
               ))}
             </Pie>
-            <Legend iconType="circle" />
+            <Legend
+                iconType="circle"
+                layout="vertical"
+                verticalAlign="middle"
+                align="right"
+                wrapperStyle={{ right: -20 }}
+              />
           </PieChart>
           </ResponsiveContainer>
         </ChartContainer>
