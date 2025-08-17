@@ -8,7 +8,8 @@ import {
   Menu,
   BarChart2,
   Hash,
-  FileText
+  FileText,
+  Wrench
 } from "lucide-react";
 import {
   SidebarProvider,
@@ -83,6 +84,12 @@ export default function DashboardLayout({
               <SidebarMenuButton href="#">
                 <Hash />
                 Channels
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <Wrench />
+                Utility
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
