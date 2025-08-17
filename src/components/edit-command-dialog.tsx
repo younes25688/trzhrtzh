@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { X, ChevronsUpDown } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
 
@@ -125,98 +126,100 @@ export function EditCommandDialog({ commandTitle, isOpen, onClose }: EditCommand
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[600px] bg-card/80 backdrop-blur-sm">
+      <DialogContent className="sm:max-w-[600px] bg-card/80 backdrop-blur-sm grid grid-rows-[auto_1fr_auto] max-h-[90vh]">
         <DialogHeader>
           <DialogTitle>Edit Command: {commandTitle}</DialogTitle>
           <DialogDescription>
             Configure permissions and settings for this command.
           </DialogDescription>
         </DialogHeader>
-        <div className="grid gap-6 py-4">
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Aliases and Permissions</h3>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="col-span-2">
-                <Label htmlFor="aliases">ALIASES</Label>
-                 <div className="flex flex-wrap items-center gap-2 rounded-md border border-input bg-background p-2 mt-1">
-                  {aliases.map(alias => (
-                    <Badge key={alias} variant="secondary" className="flex items-center gap-1">
-                      {alias}
-                      <button onClick={() => removeAlias(alias)} className="rounded-full hover:bg-muted-foreground/20">
-                        <X className="h-3 w-3" />
-                      </button>
-                    </Badge>
-                  ))}
-                  <Input
-                    id="aliases"
-                    placeholder="Add an alias..."
-                    value={aliasInput}
-                    onChange={(e) => setAliasInput(e.target.value)}
-                    onKeyDown={handleAliasKeyDown}
-                    className="flex-1 h-auto p-0 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-base md:text-sm"
-                  />
+        <ScrollArea className="pr-6">
+            <div className="grid gap-6 py-4">
+            <div>
+                <h3 className="text-lg font-semibold mb-4">Aliases and Permissions</h3>
+                <div className="grid grid-cols-2 gap-4">
+                <div className="col-span-2">
+                    <Label htmlFor="aliases">ALIASES</Label>
+                    <div className="flex flex-wrap items-center gap-2 rounded-md border border-input bg-background p-2 mt-1">
+                    {aliases.map(alias => (
+                        <Badge key={alias} variant="secondary" className="flex items-center gap-1">
+                        {alias}
+                        <button onClick={() => removeAlias(alias)} className="rounded-full hover:bg-muted-foreground/20">
+                            <X className="h-3 w-3" />
+                        </button>
+                        </Badge>
+                    ))}
+                    <Input
+                        id="aliases"
+                        placeholder="Add an alias..."
+                        value={aliasInput}
+                        onChange={(e) => setAliasInput(e.target.value)}
+                        onKeyDown={handleAliasKeyDown}
+                        className="flex-1 h-auto p-0 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-base md:text-sm"
+                    />
+                    </div>
                 </div>
-              </div>
-              <div className="col-span-2 md:col-span-1">
-                <Label htmlFor="enabled-roles">ENABLED ROLES</Label>
-                <MultiSelect
-                    options={allRoles}
-                    selected={enabledRoles}
-                    onChange={setEnabledRoles}
-                    placeholder="Select roles"
-                />
-              </div>
-              <div className="col-span-2 md:col-span-1">
-                <Label htmlFor="disabled-roles">DISABLED ROLES</Label>
-                <MultiSelect
-                    options={allRoles}
-                    selected={disabledRoles}
-                    onChange={setDisabledRoles}
-                    placeholder="Select roles"
-                />
-              </div>
-               <div className="col-span-2 md:col-span-1">
-                <Label htmlFor="enabled-channels">ENABLED CHANNELS</Label>
-                <MultiSelect
-                    options={allChannels}
-                    selected={enabledChannels}
-                    onChange={setEnabledChannels}
-                    placeholder="Select channels"
-                />
-              </div>
-              <div className="col-span-2 md:col-span-1">
-                <Label htmlFor="disabled-channels">DISABLED CHANNELS</Label>
-                 <MultiSelect
-                    options={allChannels}
-                    selected={disabledChannels}
-                    onChange={setDisabledChannels}
-                    placeholder="Select channels"
-                />
-              </div>
-            </div>
-          </div>
-          
-          <Separator />
-          
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Auto-Deletion Settings</h3>
-            <div className="space-y-4">
-                <div className="flex items-center justify-between p-2 rounded-md bg-background/50">
-                    <Label htmlFor="auto-delete-reply" className="flex-1">Auto-Delete with message deletion</Label>
-                    <Switch id="auto-delete-reply" />
+                <div className="col-span-2 md:col-span-1">
+                    <Label htmlFor="enabled-roles">ENABLED ROLES</Label>
+                    <MultiSelect
+                        options={allRoles}
+                        selected={enabledRoles}
+                        onChange={setEnabledRoles}
+                        placeholder="Select roles"
+                    />
                 </div>
-                <div className="flex items-center justify-between p-2 rounded-md bg-background/50">
-                    <Label htmlFor="auto-delete-invocation" className="flex-1">Auto-delete command invocation message</Label>
-                    <Switch id="auto-delete-invocation" />
+                <div className="col-span-2 md:col-span-1">
+                    <Label htmlFor="disabled-roles">DISABLED ROLES</Label>
+                    <MultiSelect
+                        options={allRoles}
+                        selected={disabledRoles}
+                        onChange={setDisabledRoles}
+                        placeholder="Select roles"
+                    />
                 </div>
-                <div className="flex items-center justify-between p-2 rounded-md bg-background/50">
-                    <Label htmlFor="auto-delete-bot-reply" className="flex-1">Auto-delete bot's reply message after 5 seconds</Label>
-                    <Switch id="auto-delete-bot-reply" />
+                <div className="col-span-2 md:col-span-1">
+                    <Label htmlFor="enabled-channels">ENABLED CHANNELS</Label>
+                    <MultiSelect
+                        options={allChannels}
+                        selected={enabledChannels}
+                        onChange={setEnabledChannels}
+                        placeholder="Select channels"
+                    />
+                </div>
+                <div className="col-span-2 md:col-span-1">
+                    <Label htmlFor="disabled-channels">DISABLED CHANNELS</Label>
+                    <MultiSelect
+                        options={allChannels}
+                        selected={disabledChannels}
+                        onChange={setDisabledChannels}
+                        placeholder="Select channels"
+                    />
+                </div>
                 </div>
             </div>
-          </div>
-        </div>
-        <DialogFooter>
+            
+            <Separator />
+            
+            <div>
+                <h3 className="text-lg font-semibold mb-4">Auto-Deletion Settings</h3>
+                <div className="space-y-4">
+                    <div className="flex items-center justify-between p-2 rounded-md bg-background/50">
+                        <Label htmlFor="auto-delete-reply" className="flex-1">Auto-Delete with message deletion</Label>
+                        <Switch id="auto-delete-reply" />
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-md bg-background/50">
+                        <Label htmlFor="auto-delete-invocation" className="flex-1">Auto-delete command invocation message</Label>
+                        <Switch id="auto-delete-invocation" />
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-md bg-background/50">
+                        <Label htmlFor="auto-delete-bot-reply" className="flex-1">Auto-delete bot's reply message after 5 seconds</Label>
+                        <Switch id="auto-delete-bot-reply" />
+                    </div>
+                </div>
+            </div>
+            </div>
+        </ScrollArea>
+        <DialogFooter className="pt-4">
           <Button type="button" variant="outline" onClick={onClose}>
             Cancel
           </Button>
