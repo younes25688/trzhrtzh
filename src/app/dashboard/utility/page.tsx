@@ -1,82 +1,58 @@
 
 "use client";
 
-import { Annoyed, Bot, Check, Shield, CircleSlash, Mic, Volume2, UserCog, Clock, KeyRound, Wrench, Languages, MessageSquare, Repeat } from "lucide-react";
+import { MoveRight, UserCircle, User, Image, Server, Gift, Vote, ThumbsUp, Wrench, Check } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 
 const utilityCommands = [
   {
-    icon: <Bot className="h-6 w-6" />,
-    title: "Auto Role",
-    description: "Automatically assign roles to new members",
-    tags: ["moderation", "utility"],
-  },
-  {
-    icon: <Shield className="h-6 w-6" />,
-    title: "Auto Moderation",
-    description: "Automatically moderate messages and users",
-    tags: ["moderation", "utility"],
-  },
-  {
-    icon: <Volume2 className="h-6 w-6" />,
-    title: "Music",
-    description: "Play music in voice channels",
-    tags: ["music", "fun"],
-  },
-  {
-    icon: <Mic className="h-6 w-6" />,
-    title: "Voice Control",
-    description: "Control voice channels and users",
+    icon: <MoveRight className="h-6 w-6" />,
+    title: "/moveme",
+    description: "Moves you to a different voice channel.",
     tags: ["utility"],
   },
   {
-    icon: <Languages className="h-6 w-6" />,
-    title: "Translate",
-    description: "Translate messages to different languages",
+    icon: <UserCircle className="h-6 w-6" />,
+    title: "/profile",
+    description: "Lets you view your own or someone else's customizable global profile card.",
     tags: ["utility"],
   },
   {
-    icon: <MessageSquare className="h-6 w-6" />,
-    title: "Custom Commands",
-    description: "Create your own custom commands",
-    tags: ["utility"],
-  },
-   {
-    icon: <Repeat className="h-6 w-6" />,
-    title: "Auto Responder",
-    description: "Automatically respond to messages",
+    icon: <User className="h-6 w-6" />,
+    title: "/user",
+    description: "Displays information about yourself or another user, such as their ID and join date.",
     tags: ["utility"],
   },
   {
-    icon: <Clock className="h-6 w-6" />,
-    title: "Temporary Channels",
-    description: "Create temporary voice channels",
+    icon: <Image className="h-6 w-6" />,
+    title: "/avatar",
+    description: "Used to get a user's avatar.",
     tags: ["utility"],
   },
   {
-    icon: <UserCog className="h-6 w-6" />,
-    title: "Reaction Roles",
-    description: "Let users assign themselves roles with reactions",
+    icon: <Server className="h-6 w-6" />,
+    title: "/server",
+    description: "Shows information and details about the current server.",
     tags: ["utility"],
   },
   {
-    icon: <CircleSlash className="h-6 w-6" />,
-    title: "Anti-Spam",
-    description: "Prevent spam and unwanted messages",
-    tags: ["moderation"],
+    icon: <Gift className="h-6 w-6" />,
+    title: "/daily",
+    description: "Get the link for the daily reward and find out when you can claim it again.",
+    tags: ["fun"],
   },
   {
-    icon: <KeyRound className="h-6 w-6" />,
-    title: "Verification",
-    description: "Verify new members before they can chat",
-    tags: ["moderation"],
+    icon: <Vote className="h-6 w-6" />,
+    title: "/vote",
+    description: "Get the voting link and see when you are able to vote again.",
+    tags: ["fun"],
   },
   {
-    icon: <Annoyed className="h-6 w-6" />,
-    title: "Fun Commands",
-    description: "A collection of fun and entertaining commands",
+    icon: <ThumbsUp className="h-6 w-6" />,
+    title: "/rep",
+    description: "Awards a reputation point to someone. It can only be used once every 24 hours.",
     tags: ["fun"],
   },
 ];
