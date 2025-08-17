@@ -56,10 +56,10 @@ const last30DaysData = {
     messagesSent: 4532,
     newMembers: 890,
     serverGrowth: [
-        { x: "Week 1", y: 1100 },
-        { x: "Week 2", y: 1500 },
-        { x: "Week 3", y: 2200 },
-        { x: "Week 4", y: 2800 },
+        { x: "W1", y: 1100 },
+        { x: "W2", y: 1500 },
+        { x: "W3", y: 2200 },
+        { x: "W4", y: 2800 },
     ],
     weeklyActivity: [
         { x: "Mon", y: 70 },
@@ -260,3 +260,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
