@@ -4,12 +4,11 @@ import {
   LayoutDashboard,
   Users,
   Shield,
-  Bell,
   Settings,
-  ShieldCheck,
   Menu,
-  Clock,
-  MessageSquare,
+  BarChart2,
+  Hash,
+  FileText
 } from "lucide-react";
 import {
   SidebarProvider,
@@ -33,10 +32,31 @@ export default function DashboardLayout({
       <Sidebar className="bg-background">
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
-            <Button variant="ghost" size="icon" className="rounded-full bg-card">
-              <Shield className="w-5 h-5 text-primary" />
+            <Button variant="ghost" size="icon" className="rounded-md bg-primary">
+            <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 2L2 7V17L12 22L22 17V7L12 2Z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M2 7L12 12M22 7L12 12M12 22V12M12 12L7 9.5M17 9.5L12 12"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </Button>
-            <h1 className="text-xl font-semibold">Moderation</h1>
+            <h1 className="text-xl font-semibold">Dashboard</h1>
           </div>
         </SidebarHeader>
         <SidebarContent>
@@ -49,38 +69,38 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="#">
-                <Users />
-                Members
+                <BarChart2 />
+                Analytics
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <Users />
+                Users
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <Hash />
+                Channels
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <Settings />
+                Settings
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
               <SidebarMenuButton href="#">
                 <Shield />
-                Roles
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Bell />
-                Announcements
+                Security
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton href="#">
-                <ShieldCheck />
-                Auto-Mod
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-             <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Menu />
-                Features
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-             <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Clock />
-                Audit Logs
+                <FileText />
+                Logs
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

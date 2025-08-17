@@ -13,13 +13,16 @@ import {
   ChartContainer,
   ChartTooltipContent,
 } from "@/components/ui/chart";
+import { BarChart as BarChartIcon } from "lucide-react";
 
 const chartData = [
-  { channel: "#general", messages: 450 },
-  { channel: "#gaming", messages: 920 },
-  { channel: "#music", messages: 680 },
-  { channel: "#memes", messages: 240 },
-  { channel: "#random", messages: 120 },
+    { day: "Mon", messages: 80 },
+    { day: "Tue", messages: 120 },
+    { day: "Wed", messages: 160 },
+    { day: "Thu", messages: 180 },
+    { day: "Fri", messages: 160 },
+    { day: "Sat", messages: 120 },
+    { day: "Sun", messages: 80 },
 ];
 
 const chartConfig = {
@@ -31,32 +34,31 @@ const chartConfig = {
 
 export function ChannelActivityChart() {
   return (
-    <Card>
+    <Card className="bg-card/50 backdrop-blur-sm h-full">
       <CardHeader>
-        <CardTitle>Channel Activity</CardTitle>
+        <CardTitle className="flex items-center gap-2">
+            <BarChartIcon className="h-5 w-5 text-primary" />
+            Weekly Activity
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="aspect-auto h-[250px] w-full">
-          <BarChart accessibilityLayer data={chartData} layout="vertical" margin={{ left: 0, right: 10 }}>
-            <CartesianGrid horizontal={false} vertical={false} />
+          <BarChart accessibilityLayer data={chartData} margin={{ top: 20 }}>
+            <CartesianGrid horizontal={true} vertical={false} strokeDasharray="3 3"/>
             <YAxis
-              dataKey="channel"
-              type="category"
               tickLine={false}
-              tickMargin={10}
               axisLine={false}
-              className="text-xs"
+              tickMargin={8}
             />
-            <XAxis dataKey="messages" type="number" hide />
+            <XAxis dataKey="day" type="category" tickLine={false} tickMargin={10} axisLine={false} />
             <Tooltip
                 cursor={false}
-                content={<ChartTooltipContent indicator="dot" hideLabel />}
+                content={<ChartTooltipContent indicator="dot" />}
               />
             <Bar
               dataKey="messages"
-              layout="vertical"
               fill="var(--color-messages)"
-              radius={4}
+              radius={[4, 4, 0, 0]}
             />
           </BarChart>
         </ChartContainer>
