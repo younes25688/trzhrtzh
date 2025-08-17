@@ -18,7 +18,7 @@ export function RecentActivity() {
             </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex items-start gap-4 p-2 rounded-md">
+          <div className="flex items-start gap-4 p-2 rounded-md transition-all duration-200 ease-in-out hover:scale-105 hover:shadow-lg hover:bg-card/70">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/20 text-primary">
                 <UserPlus className="h-4 w-4" />
             </div>
@@ -29,7 +29,7 @@ export function RecentActivity() {
               </time>
             </div>
           </div>
-          <div className="flex items-start gap-4 p-2 rounded-md">
+          <div className="flex items-start gap-4 p-2 rounded-md transition-all duration-200 ease-in-out hover:scale-105 hover:shadow-lg hover:bg-card/70">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/20 text-primary">
                 <Settings className="h-4 w-4" />
             </div>
