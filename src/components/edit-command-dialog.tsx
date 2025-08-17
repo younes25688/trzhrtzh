@@ -13,17 +13,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { X } from "lucide-react";
+import { X, ChevronsUpDown } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { cn } from "@/lib/utils";
+
 
 interface EditCommandDialogProps {
   commandTitle: string;
@@ -32,12 +29,83 @@ interface EditCommandDialogProps {
 }
 
 // Mock data for dropdowns
-const roles = ["Admin", "Moderator", "Member", "VIP"];
-const channels = ["#general", "#announcements", "#gaming", "#support"];
+const allRoles = ["Admin", "Moderator", "Member", "VIP", "Bot", "Server Booster"];
+const allChannels = ["#general", "#announcements", "#gaming", "#support", "#memes", "#music"];
+
+
+const MultiSelect = ({
+    options,
+    selected,
+    onChange,
+    placeholder,
+  }: {
+    options: string[];
+    selected: string[];
+    onChange: (selected: string[]) => void;
+    placeholder: string;
+  }) => {
+    const [open, setOpen] = useState(false);
+  
+    const handleSelect = (value: string) => {
+      if (!selected.includes(value)) {
+        onChange([...selected, value]);
+      }
+      setOpen(false);
+    };
+  
+    const handleRemove = (value: string) => {
+      onChange(selected.filter((item) => item !== value));
+    };
+  
+    const filteredOptions = options.filter(option => !selected.includes(option));
+  
+    return (
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <div className="flex flex-wrap items-center gap-2 rounded-md border border-input bg-background p-2 mt-1 min-h-[40px] cursor-pointer">
+            {selected.map((item) => (
+              <Badge key={item} variant="secondary" className="flex items-center gap-1">
+                {item}
+                <button onClick={(e) => { e.stopPropagation(); handleRemove(item); }} className="rounded-full hover:bg-muted-foreground/20">
+                  <X className="h-3 w-3" />
+                </button>
+              </Badge>
+            ))}
+            <div className="flex-1 text-sm text-muted-foreground">{selected.length === 0 ? placeholder : ''}</div>
+            <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
+          </div>
+        </PopoverTrigger>
+        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0">
+          <Command>
+            <CommandInput placeholder="Search..." />
+            <CommandList>
+              <CommandEmpty>No results found.</CommandEmpty>
+              <CommandGroup>
+                {filteredOptions.map((option) => (
+                  <CommandItem
+                    key={option}
+                    onSelect={() => handleSelect(option)}
+                  >
+                    {option}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </PopoverContent>
+      </Popover>
+    );
+  };
+
 
 export function EditCommandDialog({ commandTitle, isOpen, onClose }: EditCommandDialogProps) {
   const [aliases, setAliases] = useState<string[]>([]);
   const [aliasInput, setAliasInput] = useState("");
+  const [enabledRoles, setEnabledRoles] = useState<string[]>([]);
+  const [disabledRoles, setDisabledRoles] = useState<string[]>([]);
+  const [enabledChannels, setEnabledChannels] = useState<string[]>([]);
+  const [disabledChannels, setDisabledChannels] = useState<string[]>([]);
+
 
   const handleAliasKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -85,53 +153,45 @@ export function EditCommandDialog({ commandTitle, isOpen, onClose }: EditCommand
                     value={aliasInput}
                     onChange={(e) => setAliasInput(e.target.value)}
                     onKeyDown={handleAliasKeyDown}
-                    className="flex-1 h-auto p-0 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                    className="flex-1 h-auto p-0 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-base md:text-sm"
                   />
                 </div>
               </div>
-              <div>
+              <div className="col-span-2 md:col-span-1">
                 <Label htmlFor="enabled-roles">ENABLED ROLES</Label>
-                <Select>
-                  <SelectTrigger id="enabled-roles" className="mt-1">
-                    <SelectValue placeholder="Select roles" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {roles.map(role => <SelectItem key={role} value={role}>{role}</SelectItem>)}
-                  </SelectContent>
-                </Select>
+                <MultiSelect
+                    options={allRoles}
+                    selected={enabledRoles}
+                    onChange={setEnabledRoles}
+                    placeholder="Select roles"
+                />
               </div>
-              <div>
+              <div className="col-span-2 md:col-span-1">
                 <Label htmlFor="disabled-roles">DISABLED ROLES</Label>
-                 <Select>
-                  <SelectTrigger id="disabled-roles" className="mt-1">
-                    <SelectValue placeholder="Select roles" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {roles.map(role => <SelectItem key={role} value={role}>{role}</SelectItem>)}
-                  </SelectContent>
-                </Select>
+                <MultiSelect
+                    options={allRoles}
+                    selected={disabledRoles}
+                    onChange={setDisabledRoles}
+                    placeholder="Select roles"
+                />
               </div>
-               <div>
+               <div className="col-span-2 md:col-span-1">
                 <Label htmlFor="enabled-channels">ENABLED CHANNELS</Label>
-                 <Select>
-                  <SelectTrigger id="enabled-channels" className="mt-1">
-                    <SelectValue placeholder="Select channels" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {channels.map(channel => <SelectItem key={channel} value={channel}>{channel}</SelectItem>)}
-                  </SelectContent>
-                </Select>
+                <MultiSelect
+                    options={allChannels}
+                    selected={enabledChannels}
+                    onChange={setEnabledChannels}
+                    placeholder="Select channels"
+                />
               </div>
-              <div>
+              <div className="col-span-2 md:col-span-1">
                 <Label htmlFor="disabled-channels">DISABLED CHANNELS</Label>
-                 <Select>
-                  <SelectTrigger id="disabled-channels" className="mt-1">
-                    <SelectValue placeholder="Select channels" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {channels.map(channel => <SelectItem key={channel} value={channel}>{channel}</SelectItem>)}
-                  </SelectContent>
-                </Select>
+                 <MultiSelect
+                    options={allChannels}
+                    selected={disabledChannels}
+                    onChange={setDisabledChannels}
+                    placeholder="Select channels"
+                />
               </div>
             </div>
           </div>
